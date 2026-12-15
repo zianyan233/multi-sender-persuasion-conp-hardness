@@ -1,14 +1,23 @@
-STATUS: SOLVED
+# Verification and scope
 
-# Equilibrium verification in multi-sender persuasion
+**Problem source:** [ICML 2024 · Hossain et al., §3.1, p. 5, equilibrium verification conjecture](https://raw.githubusercontent.com/mlresearch/v235/main/assets/hossain24c/hossain24c.pdf#page=5).
 
-The [ICML 2024 conjecture](TARGET.md) holds. The [paper](paper/main.pdf) gives a polynomial-time many-one reduction mapping positive one-in-three UNSAT to Nash equilibrium of a supplied rational profile. With two senders, three receiver actions and binary sender utilities, the maximum unilateral gain is zero for an unsatisfiable formula and $1/(5n+7m/3+3)$ otherwise. The reduction is independent of receiver tie-breaking. For a fixed priority order, verification with a fixed number of senders is in coNP.
+Lean 4.33.1 checks the exact-one reduction and Nash equivalence over real policies for a pure best-action selector. Complexity, mixed ties, local deviations, the alternative construction and membership are proved on paper. Sixteen axiom reports use only standard axioms.
 
-## Verification record
+The source and its [probe file](lean/Probe.lean) were compiled separately against the pinned Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474` with one worker and warnings treated as errors. Each named declaration in the [raw probe output](lean/axioms.log) depends only on a subset of `propext`, `Classical.choice` and `Quot.sound`. This is an axiom audit, not a replay of all Mathlib dependencies from scratch.
 
-- [Lean source](lean/Persuasion.lean) proves the reduction's mathematical equivalence for arbitrary finite variable and clause types with a distinguished variable. It constructs the tester, checks the prior and stochastic rows, and quantifies over real unilateral deviations and pure optimizing receiver selectors. Expected utilities are scaled by a positive common denominator. The main theorem is `Persuasion.equilibrium_iff`.
-- [Build and audit](lean/build.log) passed with Lean and Mathlib v4.33.1 under `/tmp/math-sprint-lean-build.lock`. Zero errors and zero proof placeholders. All 16 declarations queried with `#print axioms` use only `propext`, `Classical.choice` and `Quot.sound`.
-- [Exact replay](verification/verify.py) passed with [recorded output](verification/verify.log). The replay covers both reductions and both worked examples. [Internal review](REVIEW.md) addresses ties, fractional deviations, the second sender, locality and the complexity upper bound.
-- The [five-page preprint](paper/main.tex) supplies the 3-SAT encoding, size and complexity arguments, randomized receiver tie extension, local result, independent opposing-sender construction and coNP membership. Those parts are outside the Lean theorem.
+The Python checks include 325 small exact-one formulas and 255 formulas for the opposing-sender construction. They use exact rational arithmetic and do not replace the proof for arbitrary real deviations.
 
-The [selection record](TARGET.md) describes the literature and overlap checks. No previous solution was located. This is an independent preprint without a priority or external peer-review guarantee. All files remain local.
+## Reproduce
+
+From the repository root, with Lean via elan, Python 3.10+, Bash and a TeX installation:
+
+```sh
+sha256sum -c SHA256SUMS
+python3 -I -B verification/verify.py | diff -u verification/verify.log -
+(cd lean && lake exe cache get $(awk '/^(public )?import Mathlib\./ {print $NF}' Persuasion.lean))
+bash lean/verify.sh
+(cd paper && pdflatex -halt-on-error main.tex && pdflatex -halt-on-error main.tex)
+```
+
+The PDF is included. Rebuilding it can change its binary digest through metadata. The results are from an AI-assisted research preprint and have not been externally peer reviewed.

@@ -1,15 +1,19 @@
-import Mathlib.Data.Real.Basic
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Fintype.Sum
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.Option
+module
+
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Fintype.Option
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Convert
+import Lean.Elab.Tactic.Omega
 
 /-!
 Two-sender persuasion. A reduction from positive one-in-three satisfiability.
@@ -17,6 +21,7 @@ All probability variables range over the reals. We measure expected utilities in
 units of one unnormalized reference cell. Zero-mass cells allow every action.
 -/
 
+@[expose] public section
 noncomputable section
 open Finset
 namespace Persuasion
@@ -200,7 +205,7 @@ def total (F : Formula V C) : ℝ := ∑ w, weight F w
 theorem total_pos (F : Formula V C) : 0 < total F :=
   sum_pos (fun i _ => weight_pos F i) univ_nonempty
 
-private theorem divide_sum {I : Type} [Fintype I] (f : I → ℝ) (x : ℝ) :
+theorem divide_sum {I : Type} [Fintype I] (f : I → ℝ) (x : ℝ) :
     (∑ i, f i / x) = (∑ i, f i) / x := by
   simp only [div_eq_mul_inv, sum_mul]
 

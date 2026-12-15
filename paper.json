@@ -1,0 +1,25 @@
+{
+  "title": "Verifying Nash equilibrium in multi-sender persuasion",
+  "authors": [
+    {
+      "name": "Yuanhongde Wang",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "date": "2026-12-15",
+  "status": "preprint",
+  "version": "1.0.0",
+  "license": "MIT",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "problemSources": [
+    {
+      "label": "ICML 2024 · Hossain et al., §3.1, p. 5, equilibrium verification conjecture",
+      "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/hossain24c/hossain24c.pdf#page=5"
+    }
+  ],
+  "abstract": "Verifying a given signaling profile is coNP-hard even for two senders, three receiver actions and binary sender utilities. The reduction works for every receiver tie rule. With a fixed priority order on actions, verification for two senders is coNP-complete.",
+  "verification": "Lean 4.33.1 checks the exact-one reduction and Nash equivalence over real policies for a pure best-action selector. Complexity, mixed ties, local deviations, the alternative construction and membership are proved on paper. Sixteen axiom reports use only standard axioms.",
+  "aiDisclosure": "AI tools assisted research, writing, formalization and internal review. This is not external peer review.",
+  "github": "https://github.com/zianyan233/multi-sender-persuasion-conp-hardness"
+}

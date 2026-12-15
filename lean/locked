@@ -1,7 +1,0 @@
-#!/usr/bin/env bash
-set -euo pipefail
-cd "$(dirname "$0")"
-lock=/tmp/math-sprint-lean-build.lock
-while ! mkdir "$lock" 2>/dev/null; do sleep 0.25; done
-trap 'rmdir "$lock"' EXIT
-"$@"

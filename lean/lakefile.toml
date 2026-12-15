@@ -1,4 +1,4 @@
-name = "persuasion"
+name = "Persuasion"
 version = "1.0.0"
 defaultTargets = ["Persuasion"]
 

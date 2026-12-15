@@ -1,14 +1,13 @@
-.codex-tasks/
 .lake/
 *.olean
+*.olean.*
+*.ir
+*.ir.sig
 *.ilean
 __pycache__/
-*.py[cod]
 .venv/
 paper/*.aux
 paper/*.log
 paper/*.out
-paper/*.fls
-paper/*.fdb_latexmk
 paper/*.synctex.gz
 .DS_Store

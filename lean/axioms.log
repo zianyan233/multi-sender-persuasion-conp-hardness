@@ -1,6 +1,3 @@
-Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
-✔ [1015/1016] Built Persuasion (58s)
-Build completed successfully (1016 jobs).
 'Persuasion.decode_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Persuasion.column_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Persuasion.weight_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -17,4 +14,3 @@ Build completed successfully (1016 jobs).
 'Persuasion.base_second' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Persuasion.sat_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Persuasion.equilibrium_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-Audit passed for 16 declarations. Standard axioms only.

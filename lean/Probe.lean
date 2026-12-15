@@ -1,3 +1,4 @@
+module
 import Persuasion
 
 #print axioms Persuasion.decode_triple

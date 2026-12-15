@@ -1,4 +1,4 @@
-# Locked target · Lane 33 · 15 December 2026
+# Problem source and scope · 15 December 2026
 
 Safwan Hossain, Tonghan Wang, Tao Lin, Yiling Chen, David C. Parkes and Haifeng Xu,
 [*Multi-Sender Persuasion: A Computational Perspective*](https://proceedings.mlr.press/v235/hossain24c.html),
@@ -9,6 +9,6 @@ entry `pmlr-v235-hossain24c`. The unnumbered conjecture at the end of §3.1, [PD
 
 The question on pp. 4–5 concerns a **given profile** and the global equilibrium of Definitions 1–2, p. 3. We use finite explicitly tabulated rational instances. Policies may deviate to arbitrary real stochastic matrices. Section 2 allows a common finite signal alphabet smaller than the action set. The target is a polynomial-time many-one reduction proving coNP-hardness, independent of how the receiver selects among optimal actions.
 
-## Selection record
+## Prior work
 
-The proceedings PDF has SHA-256 `f7b3d27cead20847872ac3b581a9059d51d9a40f812981729b1022d5e4cb1fc1`. I checked the sprint repository list, the eleven additional exclusions, and the available lane targets. No overlap appeared. A search for the title and for multi-sender persuasion with equilibrium verification, hardness and coNP found the original conjecture and related work but no published resolution. This is a literature check, not a priority guarantee.
+The proceedings PDF has SHA-256 `f7b3d27cead20847872ac3b581a9059d51d9a40f812981729b1022d5e4cb1fc1`. A search for the title and for multi-sender persuasion with equilibrium verification, hardness and coNP found the original conjecture and related work but no published resolution. This is a literature check, not a priority guarantee.
