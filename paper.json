@@ -21,5 +21,7 @@
   "abstract": "Verifying a given signaling profile is coNP-hard even for two senders, three receiver actions and binary sender utilities. The reduction works for every receiver tie rule. With a fixed priority order on actions, verification for two senders is coNP-complete.",
   "verification": "Lean 4.33.1 checks the exact-one reduction and Nash equivalence over real policies for a pure best-action selector. Complexity, mixed ties, local deviations, the alternative construction and membership are proved on paper. Sixteen axiom reports use only standard axioms.",
   "aiDisclosure": "AI tools assisted research, writing, formalization and internal review. This is not external peer review.",
-  "github": "https://github.com/zianyan233/multi-sender-persuasion-conp-hardness"
+  "github": "https://github.com/zianyan233/multi-sender-persuasion-conp-hardness",
+  "doi": "10.5281/zenodo.25226399",
+  "zenodoDoi": "10.5281/zenodo.25226399"
 }

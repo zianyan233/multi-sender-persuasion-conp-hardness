@@ -1,5 +1,7 @@
 # Verifying Nash equilibrium in multi-sender persuasion
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25226399.svg)](https://doi.org/10.5281/zenodo.25226399)
+
 **Yuanhongde Wang** · [ORCID](https://orcid.org/0009-0002-0915-1481) · Independent AI-assisted preprint
 
 [Preprint (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex) · [Source conjecture](TARGET.md) · [Adversarial review](REVIEW.md) · [Verification status](STATUS.md)
