@@ -1,0 +1,7 @@
+Exact-one encoding passed all 8 literal patterns and 64 auxiliary tuples per pattern.
+Closed bands disjoint. Compatible triple patterns [(0, 0, 1), (0, 1, 0), (1, 0, 0)]
+Multisets with n=1..3, m=0..3, repetitions allowed. SAT 69, UNSAT 256.
+Checked 104 satisfying assignments, each at delta 1 and 1/997.
+Four-variable obstruction passed. Tested endpoint ties, 48 dense deviations and a strict sender-2 loss.
+Opposing-sender reduction. Checked 255 formulas against all four-action sets.
+PASS

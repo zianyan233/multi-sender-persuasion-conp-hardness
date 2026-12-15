@@ -1,0 +1,199 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,pdfauthor={Yuanhongde Wang},pdftitle={Verifying Nash equilibrium in multi-sender persuasion}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\coNP}{\mathrm{coNP}}
+\newcommand{\NE}{\textnormal{\textsc{Verify-NE}}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{Verifying Nash equilibrium in multi-sender persuasion}
+\author{Yuanhongde Wang\\[-1pt]\small\href{https://orcid.org/0009-0002-0915-1481}{ORCID 0009-0002-0915-1481}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Given two signaling policies, deciding whether either sender can profit by deviating is NP-hard even with three receiver actions and binary sender utilities. The supplied policies leave exactly one unit of potential gain in an unnormalized game. A signal earns that unit only if its statewise probabilities encode a satisfying assignment of a positive one-in-three formula. All ties are harmless, and profitable deviations can be arbitrarily small. This proves the equilibrium verification conjecture of Hossain et al. (ICML 2024). For a fixed priority order on receiver actions, verification with any fixed number of senders is in $\coNP$. A separate reduction gives hardness with a uniform prior and opposing senders.
+\end{abstract}
+
+\section{The verification question}
+In the finite model of Hossain et al.~\cite[Definitions 1--2]{h}, two senders commit simultaneously to policies $p,q$ from states $w\in\Omega$ to distributions on a common alphabet $S$. Given $w$ they signal independently. For prior $\mu$ and received signals $(z,t)$, set
+\[
+ h_w(z,t)=\mu(w)p(z\mid w)q(t\mid w).
+\]
+The receiver chooses $a_{zt}\in A$ maximizing $\sum_w h_w(z,t)v(w,a)$. This is Bayesian updating with the common denominator removed. If the cell has zero mass, all choices are immaterial. Sender $i$ earns $U_i=\sum_{z,t,w}h_w(z,t)u_i(w,a_{zt})$.
+
+The input to \NE{} is the game and a candidate profile, in explicit binary rational tables. The question is whether every unilateral change to a real stochastic matrix gives the deviator at most its supplied payoff, with the receiver responding anew. Hossain et al.~\cite[\S3.1, pp.~4--5]{h} prove that finding a best response is NP-hard and explicitly conjecture $\coNP$-hardness for verification. A reduction for verification must exhibit a profile of known value and control the incentives of both senders.
+
+\begin{theorem}\label{th:main}
+\NE{} is $\coNP$-hard with two senders, three receiver actions, a full-support prior, binary sender payoffs and receiver payoffs drawn from a fixed set of integers. This holds for every way of breaking receiver ties. The first supplied policy is deterministic. For any fixed action priority order, the problem in this restriction is $\coNP$-complete.
+\end{theorem}
+
+The second sender's signals test the first sender's probabilities. An extra state, the switch, lets the candidate pass every clause test while missing a bonus. Earning that bonus without losing another point forces all the clauses to be satisfied at once.
+\newpage
+
+\section{A game with three receiver actions}
+Let $F$ be a positive one-in-three formula on $n\ge1$ variables with $m$ indexed triples $(i,j,k)$. A satisfying assignment has exactly one true position in each triple. Repetitions are allowed. This is an NP-complete problem~\cite{s}. For completeness, reduce from 3-SAT. Write $R$ for the exact-one relation. Impose $R(f,f,t)$ to force $f=0$, and $R(x,\bar x,f)$ to represent complementary literals by variables. For each original clause with literals $\ell_1,\ell_2,\ell_3$, introduce fresh selectors $y_i$ and slack variables $d_i$. Impose $R(y_1,y_2,y_3)$ and $R(y_i,\overline{\ell_i},d_i)$ for $i=1,2,3$. A selected literal must be true, and any one true literal can be selected by filling the slack variables.
+
+Our states are a reference $o$, a switch $s$ and the $n$ variables. The actions are $L,M,H$. In the table each triple lists payoffs in that order.
+\[
+\begin{array}{lccc}
+\toprule
+ & v & u_1 & u_2 \\
+\midrule
+o & (19,0,-21)&(0,1,0)&(0,0,0)\\
+w\ne o &(-20,0,20)&(0,0,0)&(0,1,1)\\
+\bottomrule
+\end{array}
+\]
+We specify the prior and second policy together by a nonnegative matrix $W$ with state rows and signal columns. The alphabet has $T=2n+m+1$ labels, so $|S|\ge|A|$. In the last column of the display, $e_w$ is the unit vector at nonreference state $w$.
+\[
+\begin{array}{lcc}
+\toprule
+\text{label }t & W_{ot} & (W_{wt})_{w\ne o}\\
+\midrule
+B\ \text{(bonus)} & 1 & 2e_s\\
+P_i\ \text{(one per variable)} & 1 & 2e_i\\
+Q_i\ \text{(one per variable)} & 1 & e_i\\
+C_c\ \text{(one per triple }c=(i,j,k)\text{)} & 1 &
+ (e_i+e_j+e_k+e_s)/3\\
+\bottomrule
+\end{array}
+\]
+With row sums $d_w=\sum_t W_{wt}$ and total $D=\sum_w d_w$, set
+\[
+ \mu(w)=d_w/D,\qquad q(t\mid w)=W_{wt}/d_w,\qquad D=5n+7m/3+3.
+\]
+Every row has positive mass. Multiplying $W$ by three gives an integer table of bounded entries, so all probabilities have $O(\log(n+m+2))$ bits. Construction time is polynomial.
+
+Fix two labels $z_0=B$ and $z_1=Q_1$. The candidate $p_0$ sends $z_0$ in every state except $s$, where it sends $z_1$. The two senders may use any of the $T$ labels. The names of the first sender's labels have no effect on the second sender's tests.
+
+\paragraph{One triple.}
+For $(1,2,3)$ the common alphabet has eight labels. Writing $C$ for the single clause, the full table before normalization is
+\[
+\begin{array}{c|rrrrrrrr|r}
+ 3W & B & P_1&Q_1&P_2&Q_2&P_3&Q_3&C&3d_w\\
+ \midrule
+ o&3&3&3&3&3&3&3&3&24\\
+ s&6&0&0&0&0&0&0&1&7\\
+ 1&0&6&3&0&0&0&0&1&10\\
+ 2&0&0&0&6&3&0&0&1&10\\
+ 3&0&0&0&0&0&6&3&1&10
+\end{array}
+\]
+Here $D=61/3$. The candidate earns sender 1 four reference cells, worth $12/61$. Selecting just variable 1 will earn five cells, worth $15/61$.
+\newpage
+
+\section{Why a deviation decodes an assignment}
+For arbitrary $p$ against $q$, fix a first signal $z$. Write $r=p(z\mid o)$, $b=p(z\mid s)$, and $x_i=p(z\mid i)$. Measure joint masses in units of $1/D$. At $(z,t)$ the reference mass is $r$ for every $t$, and the other mass $X_t$ is
+\[
+ X_B=2b,\qquad X_{P_i}=2x_i,\qquad X_{Q_i}=x_i,\qquad
+ X_{C_c}=(x_i+x_j+x_k+b)/3.
+\]
+Receiver scores are $19r-20X_t,0,20X_t-21r$. Thus $M$ is optimal precisely when
+\begin{equation}\label{eq:band}
+ 19r\le 20X_t\le21r .
+\end{equation}
+Let $N_z$ count the labels where $M$ is actually chosen. Sender 1 earns
+\begin{equation}\label{eq:sum}
+ D U_1(p,q)=\sum_z p(z\mid o)N_z .
+\end{equation}
+This identity averages over the reference row only. A signal absent from that row can never contribute, even if it is common elsewhere.
+
+\begin{lemma}\label{lem:decode}
+Put $K=n+m$. If $r>0$ then $N_z\le K+1$. Equality implies that $F$ is satisfiable.
+\end{lemma}
+\begin{proof}
+Divide the masses for this signal by $r$, so $r=1$ in the calculation. Earning the $P_i$ point requires $x_i\in I=[19/40,21/40]$ and earning $Q_i$ requires $x_i\in J=[19/20,21/20]$. These closed intervals are disjoint. At most one point per variable is available, plus $m$ clause points and the bonus.
+
+Equality forces every variable into one interval, $b\in I$, and every triple sum $x_i+x_j+x_k+b\in 3J$. Declare the $I$ positions true. With no true position the sum is at least $3(19/20)+19/40=133/40>126/40=\max 3J$. With at least two it is at most $3(21/40)+21/20=105/40<114/40=\min 3J$. Thus each triple has exactly one true position. The argument counts repeated positions with multiplicity.
+\end{proof}
+
+\begin{lemma}\label{lem:base}
+At $(p_0,q)$ sender 1 earns $K/D$ and sender 2 earns $1-\mu(o)$, its pointwise upper bound in expectation.
+\end{lemma}
+\begin{proof}
+At $z_0$ we have $r=1,b=0,x_i=1$. The bonus, $P_i$, $Q_i$, and $C_c$ have respective masses $0,2,1,1$, hence unique actions $L,H,M,M$. The bonus cell contains only the reference. At $z_1$ only the switch can occur, giving $H$ in every positive cell. Thus $M$ earns $n+m$ points at $z_0$, and every nonreference realization earns sender 2 one.
+\end{proof}
+\begin{proof}[Proof of the hardness assertion in Theorem~\ref{th:main}]
+If $F$ is unsatisfiable, Lemma~\ref{lem:decode} bounds every contributing $N_z$ by $K$. Since $\sum_z p(z\mid o)=1$, equation~\eqref{eq:sum} bounds every deviation by $K/D$. Lemma~\ref{lem:base} rules out a gain by either sender.
+
+If $F$ is satisfiable, choose a satisfying assignment. Use a fresh first label $z_2=P_1$ with probabilities
+\[
+ p_*(z_2\mid o)=1,\quad p_*(z_2\mid s)=1/2,\quad
+ p_*(z_2\mid i)=\begin{cases}1/2 & i\text{ true},\\1 & i\text{ false}.\end{cases}
+\]
+Send the remaining probability to $z_1$. At $z_2$ the bonus and each clause have $X_t=1$, since $1/2+1+1+1/2=3$. Each variable also has exactly one test with $X_t=1$, the other having $1/2$ or $2$. Every point is attained strictly. The resulting $(K+1)/D$ is optimal by Lemma~\ref{lem:decode} and~\eqref{eq:sum}. Thus the supplied profile is an equilibrium exactly for the complement of positive one-in-three satisfiability. This is a polynomial many-one reduction.
+\end{proof}
+
+\newpage
+\section{Small deviations and an obstruction}
+\begin{corollary}\label{cor:local}
+It is $\coNP$-hard to distinguish equilibrium from a profile allowing gain $1/D$ in these instances. For any fixed positive radius and any norm on the policy space, verification of local equilibrium in the sense of \cite[Definition 3]{h} is also $\coNP$-hard.
+\end{corollary}
+\begin{proof}
+For $0<\delta<1$ use the stochastic matrix $(1-\delta)p_0+\delta p_*$. The $z_0$ and $z_2$ columns of the first policy retain their own relative weights because the two active labels are distinct. The shared leftover label $z_1$ has no reference mass. Thus~\eqref{eq:sum} gives $(K+\delta)/D$, a strict improvement for arbitrarily small $\delta$. Global equilibrium implies local equilibrium in the other case.
+\end{proof}
+
+\paragraph{A no-instance with distinct positions.}
+Take the four triples obtained by omitting one index at a time from $\{1,2,3,4\}$. Summing the four exact-one constraints would give three times the number of selected variables equal to four. Every real deviation therefore earns at most $8/D=24/97$. Even assigning a third of a selection to every variable, which solves the fractional exact-one equations, cannot increase the payoff. The disjoint tests in Lemma~\ref{lem:decode} prevent this relaxation from earning all the points.
+
+\section{An independent reduction with opposing senders}
+\begin{proposition}
+Verification is $\coNP$-hard also for a uniform prior, deterministic supplied policies, binary utilities and $u_1=v=1-u_2$, with a growing action set.
+\end{proposition}
+\begin{proof}
+Start with a 3-CNF formula, add a fresh variable $y$ to every clause as a positive literal, and append the clause $\neg y$. This preserves satisfiability. Let $k$ be the new number of variables. Use $k$ signals and $2k$ actions, one per signed literal. The model allows $|S|<|A|$~\cite[\S2]{h}. There is a state for each variable and each new clause, $N$ states in total. An action covers its own variable state and the clauses containing it. Take $v$ equal to the coverage indicator.
+
+In the supplied profile sender 2 always pools. Sender 1 sends the corresponding variable label at each variable state and the $y$ label at every clause. The receiver can cover at least $N-1$ states by choosing the positive literal for each label. Sender 2 cannot reduce the expected receiver payoff by deviating, since the receiver could ignore the extra information and use the same rule.
+
+Against pooling, any first policy induces at most $k$ chosen actions, one per positive signal. If the receiver mixes, a pure maximizer at each signal gives the same values to all players. A cover of all states by at most $k$ actions must have exactly one sign per variable, hence gives a satisfying assignment. In the unsatisfiable case some state is therefore missed for every policy, even a randomized one. Its entire mass $1/N$ is lost. In the satisfiable case one can send the label of a covering literal at every state and obtain one. To see that this strictly improves, note that no single action covers both the appended clause and an augmented original clause while also covering the $y$ marker. We take the original formula to have at least one clause. The candidate value is therefore exactly $1-1/N$.
+\end{proof}
+
+\newpage
+\section{Verification with a fixed tie order}
+\begin{proposition}
+For any fixed number of senders, \NE{} with a fixed receiver priority order belongs to $\coNP$.
+\end{proposition}
+\begin{proof}
+The number of joint signals is polynomial. Compute the supplied payoff exactly. For a profitable real deviation, fix the deviator and record each induced action, taking the first action in the priority order at null cells. Treat the deviating matrix as unknown. Every unnormalized receiver score and the deviator payoff for the recorded actions are linear functions of its entries.
+
+Impose stochasticity and require each recorded action to weakly beat every lower-priority action and strictly beat every higher-priority one. Require strict payoff gain as well. Replace every strict gap by a weak lower bound $\eta$, with $0\le\eta\le1$. The given deviation witnesses feasibility with positive $\eta$ by finiteness. Conversely a positive $\eta$ forces the recorded responses and a profit. The polytope is bounded, so $\eta$ has a positive maximum at a vertex. There are polynomially many variables and constraints, and the coefficients have polynomial bit length because the number of terms and factors in each score is polynomial. Clearing denominators row by row and applying Cramer's rule gives polynomial bit length for that vertex (a determinant of order $d$ with entries bounded by $B$ has absolute value at most $d!B^d$). A rational deviating matrix is thus an NP certificate for failure of equilibrium. This proves the upper bound and completes Theorem~\ref{th:main}.
+\end{proof}
+
+The upper bound uses the fixed priority order to describe a region by linear inequalities. The hardness direction uses only necessary conditions at ties and strict optimality in the two exhibited policies. If a receiver randomizes among maximizing actions, at a given first signal its expected number of points is bounded by the number of tests at which $M$ is available. The proof of Lemma~\ref{lem:decode} applies directly to this latter count. Hence the hardness result also holds with randomized tie choices.
+
+\section{Reproducibility}
+The development in \texttt{lean/Persuasion.lean} uses unnormalized masses and both real stochastic matrices. The following names identify the principal checks.
+\[
+\begin{array}{ll}
+\toprule
+\text{Mathematical step} & \text{Lean declaration in \texttt{Persuasion}}\\
+\midrule
+\text{Conditional independence and table loads} & \texttt{test\_mass},\ \texttt{test\_rest}\\
+\text{One signal and the global bound} & \texttt{column\_bound},\ \texttt{unsat\_cap}\\
+\text{Payoffs at the candidate} & \texttt{base\_first},\ \texttt{base\_second}\\
+\text{Attainment and Nash equivalence} & \texttt{sat\_exact},\ \texttt{equilibrium\_iff}\\
+\bottomrule
+\end{array}
+\]
+The formal receiver selects a pure maximizing action. For global verification, the formal satisfying policy can reuse $z_0$ for its active signal. The fresh label $z_2$ above is needed only for the local interpolation.
+
+\paragraph{Scope and disclosure.}
+Complexity accounting, the local corollary and the opposing-sender construction are proved on paper. The exact replay uses rational game tables. AI assistance was used for research, drafting, formalization and internal review.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{h} S. Hossain, T. Wang, T. Lin, Y. Chen, D.~C. Parkes and H. Xu.
+\href{https://proceedings.mlr.press/v235/hossain24c.html}{Multi-Sender Persuasion: A Computational Perspective}.
+\emph{ICML}, PMLR 235 (2024), 18944--18971.
+\bibitem{s} T.~J. Schaefer. \href{https://doi.org/10.1145/800133.804350}{The complexity of satisfiability problems}.
+\emph{STOC} (1978), 216--226.
+\end{thebibliography}
+\end{document}

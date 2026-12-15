@@ -1,0 +1,31 @@
+# Adversarial review
+
+This is an internal review of the reduction and the limits of the evidence. The source, exact conjecture and selection record are in [TARGET.md](TARGET.md).
+
+## Could the construction solve the wrong problem?
+
+**A hard best response might have an easy optimality test.** The construction gives the actual input profile without solving the formula. For $K=n+m$ and $D=5n+7m/3+3$, the supplied first payoff is $K/D$ for every formula. The optimal value against the supplied tester is exactly $(K+\mathbf 1_{\mathrm{SAT}})/D$. The second sender already achieves its absolute statewise bound. Thus the map sends UNSAT to equilibrium and SAT to failure, in the direction required for coNP-hardness. It uses global deviations as in Definition 2.
+
+**Can the tester condition on the other sender's signal?** No. Sender 2 samples from a row of $W$ divided by its sum. Neither policy observes the other signal. Given a state $w$, a joint cell has mass $p(z\mid w)W_{wt}/D$. The test columns arise from a single stochastic policy and common prior. Each state has a positive row sum. The alphabet is shared and contains $2n+m+1\ge3$ labels. The second construction uses the permission in §2 of the ICML paper to have fewer signals than actions. The main construction has at least as many signals as actions.
+
+## Attempts to defeat the three-action proof
+
+1. **Split the reference across many signals and solve different clauses on different signals.** Each reference-weighted column contributes its probability times an integer count, in units of $1/D$. The reference probabilities sum to one. If every positive column earns at most $K$ points, the total cannot exceed $K$. Unused labels and columns with zero reference probability make zero contribution. Normalizing each positive column by its own reference probability may give ratios above one. The proof never bounds these ratios by one.
+
+2. **Use fractional truth values.** For four variables and all four three-element subsets, setting the selection level to $1/3$ solves all the linear clause equations despite the integer obstruction. The game requires a point from each variable pair in a winning column. The closed intervals $[19/40,21/40]$ and $[19/20,21/20]$ have no overlap, so no variable can subsidize a lost test by scoring twice. Including the switch, a clause with no selected position has sum at least $133/40$, above the upper limit $126/40$. A clause with two or more has sum at most $105/40$, below the lower limit $114/40$. Repeated variables use the same ratio in each occurrence. Dropping the variable tests would destroy this argument.
+
+3. **Choose favorable ties or invent posteriors at zero events.** Counting every available middle action already gives the upper bound. At positive cells of the supplied policy and of the displayed satisfying deviation the best actions are unique. At zero joint mass all three unnormalized scores vanish and so do both sender contributions. Randomization among maximizing actions preserves the upper bound by linearity. Lean quantifies over pure choices, allowing them to depend on both policies and both labels.
+
+4. **Exploit the second sender's incentives.** A second-sender gain would require more than one unit at a nonreference state or a positive payoff at the reference state. At the supplied profile the only positive cell choosing the low action consists entirely of reference mass. The replay includes a second-policy deviation that loses strictly. This sender has a genuine payoff choice.
+
+5. **Lose the improvement near the supplied policy because payoffs are discontinuous.** Mixing arbitrary policies can indeed change decisions. Here the improving active label is fresh, the old one scales by $1-\delta$, and the shared residual label contains no reference. Positive rescaling preserves every score comparison on the two active labels. The gain is exactly $\delta/D$ while the policy distance tends to zero. The Lean witness for the global result may reuse the old active label. The local argument on paper explicitly relabels it.
+
+## Independent checks
+
+**Opposing senders.** A pooling opponent leaves at most one chosen action per first signal. Whenever the receiver mixes at a tie, any pure maximizing representative has the same receiver and sender values. A cover using at most $k$ actions must cover the $k$ variable markers and hence spends exactly one action per variable. This is the step that rules out using both signs. A nonempty original formula ensures that the candidate misses at least one clause. Extra information cannot decrease the receiver's optimized payoff since ignoring the extra label is feasible. The replay checks all 255 nonempty subsets of the eight full three-variable clauses against all 70 four-action subsets.
+
+**Bit complexity and certificates.** Clearing denominators of $W$ by three gives bounded integer entries, including when all three positions coincide. Row sums and the total grow linearly. Variables may be relabeled consecutively, so writing the tables takes polynomial time. The upper bound needs a fixed number of senders for polynomially many cells and a fixed tie order for the strict inequalities. Strict improvement over a rational supplied value is encoded with a positive common slack. A real deviation has such a slack because the list is finite. Maximization over the closed bounded polytope gives a polynomial-bit rational vertex. A supremum at a discontinuity without any profitable deviation does not witness failure. No membership assertion is made for arbitrary tie oracles or an unbounded number of senders.
+
+## Verification boundary
+
+The Lean theorem starts with an arbitrary finite positive exact-one formula and ends with Nash equivalence in the constructed game. It uses the statewise payoffs in aggregated form and multiplies both expected utilities by the same strictly positive total. The proof checks this mass model, the policies, existence of optimal selectors, and deviations over the reals. The paper supplies the standard complexity reduction, encoding bounds, local extension, randomized tie argument, second construction and coNP membership. The finite Python checks can expose transcription errors but do not quantify over all real deviations. No external peer review or guarantee of priority is claimed.
